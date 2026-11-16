@@ -65,23 +65,23 @@ export default async function AgencyProfilePage({ params }: Props) {
       </div>
 
       <Eyebrow>{agency.industries.map((i) => i.name).join(", ")}</Eyebrow>
-      <h1 className="max-w-2xl text-4xl sm:text-5xl">{agency.name}</h1>
+      <h1 className="max-w-2xl text-4xl sm:text-5xl text-[#F5F7FA]">{agency.name}</h1>
       {agency.location && (
-        <p className="mt-3 text-lg text-ink-soft">
+        <p className="mt-3 text-lg text-[#A8B1C2]">
           {agency.location.city.name}, {agency.location.region.name}, {agency.location.country.name}
         </p>
       )}
 
       <div className="mt-10 grid gap-12 lg:grid-cols-[1.4fr_1fr]">
         <div>
-          {agency.description && <p className="text-ink-soft leading-relaxed">{agency.description}</p>}
+          {agency.description && <p className="text-[#A8B1C2] leading-relaxed">{agency.description}</p>}
 
           {agency.services.length > 0 && (
             <>
-              <h2 className="mt-10 font-display text-2xl">Services</h2>
+              <h2 className="mt-10 font-display text-2xl text-[#F5F7FA]">Services</h2>
               <div className="mt-4 flex flex-wrap gap-2">
                 {agency.services.map((service) => (
-                  <span key={service} className="border border-border-strong bg-paper-dim px-3 py-1.5 text-sm">
+                  <span key={service} className="rounded border border-[#202938] bg-[#111827] px-3 py-1.5 text-sm text-[#A8B1C2]">
                     {service}
                   </span>
                 ))}
@@ -91,14 +91,14 @@ export default async function AgencyProfilePage({ params }: Props) {
         </div>
 
         <aside className="space-y-6">
-          <div className="border border-border bg-paper-dim p-6">
-            <h3 className="text-xs font-medium tracking-[0.14em] uppercase text-muted">Details</h3>
+          <div className="rounded-md border border-[#202938] bg-[#111827] p-6">
+            <h3 className="text-xs font-semibold tracking-[0.14em] uppercase text-[#3B82F6]">Details</h3>
             <dl className="mt-4 space-y-3 text-sm">
               {agency.website && (
                 <div>
-                  <dt className="text-muted">Website</dt>
+                  <dt className="text-[#6B7280]">Website</dt>
                   <dd>
-                    <a href={agency.website} target="_blank" rel="noopener noreferrer nofollow" className="text-accent underline underline-offset-4">
+                    <a href={agency.website} target="_blank" rel="noopener noreferrer nofollow" className="text-[#3B82F6] hover:text-[#60A5FA] underline underline-offset-4 transition-colors">
                       {agency.website.replace(/^https?:\/\//, "")}
                     </a>
                   </dd>
@@ -106,26 +106,26 @@ export default async function AgencyProfilePage({ params }: Props) {
               )}
               {agency.founded_year && (
                 <div>
-                  <dt className="text-muted">Founded</dt>
-                  <dd>{agency.founded_year}</dd>
+                  <dt className="text-[#6B7280]">Founded</dt>
+                  <dd className="text-[#F5F7FA]">{agency.founded_year}</dd>
                 </div>
               )}
               {agency.team_size && (
                 <div>
-                  <dt className="text-muted">Team Size</dt>
-                  <dd>{agency.team_size}</dd>
+                  <dt className="text-[#6B7280]">Team Size</dt>
+                  <dd className="text-[#F5F7FA]">{agency.team_size}</dd>
                 </div>
               )}
               {agency.rating != null && (
                 <div>
-                  <dt className="text-muted">Rating</dt>
-                  <dd>★ {agency.rating.toFixed(1)} ({agency.review_count} reviews)</dd>
+                  <dt className="text-[#6B7280]">Rating</dt>
+                  <dd className="text-[#3B82F6] font-medium">★ {agency.rating.toFixed(1)} <span className="text-[#6B7280]">({agency.review_count} reviews)</span></dd>
                 </div>
               )}
               {agency.last_verified_at && (
                 <div>
-                  <dt className="text-muted">Last Verified</dt>
-                  <dd>{new Date(agency.last_verified_at).toLocaleDateString()}</dd>
+                  <dt className="text-[#6B7280]">Last Verified</dt>
+                  <dd className="text-[#F5F7FA]">{new Date(agency.last_verified_at).toLocaleDateString()}</dd>
                 </div>
               )}
             </dl>
@@ -133,9 +133,9 @@ export default async function AgencyProfilePage({ params }: Props) {
         </aside>
       </div>
 
-      <p className="mt-12 text-xs text-muted">
+      <p className="mt-12 text-xs text-[#6B7280]">
         Listed under {siteConfig.name}&apos;s{" "}
-        <Link href="/disclaimer" className="underline underline-offset-4 hover:text-accent">directory methodology</Link>.
+        <Link href="/disclaimer" className="underline underline-offset-4 text-[#A8B1C2] hover:text-[#60A5FA] transition-colors">directory methodology</Link>.
       </p>
     </Section>
   );

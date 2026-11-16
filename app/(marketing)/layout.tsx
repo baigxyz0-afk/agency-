@@ -4,9 +4,9 @@ import { QuickInquiryWidget } from "@/components/quick-inquiry/quick-inquiry-wid
 
 export default function MarketingLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex min-h-full flex-1 flex-col">
+    <div className="flex min-h-full flex-1 flex-col bg-[#080B12]">
       <Nav />
-      <main className="flex-1">{children}</main>
+      <main className="flex-1 bg-[#080B12]">{children}</main>
       <Footer />
       <QuickInquiryWidget />
     </div>

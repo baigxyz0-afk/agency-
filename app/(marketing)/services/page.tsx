@@ -20,8 +20,8 @@ export default function ServicesPage() {
       <Section className="!pb-10">
         <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Services", href: "/services" }]} />
         <Eyebrow>Services</Eyebrow>
-        <h1 className="max-w-2xl text-4xl sm:text-5xl">Development and SEO, scoped as one engagement.</h1>
-        <p className="mt-5 max-w-2xl text-lg text-ink-soft">
+        <h1 className="max-w-2xl text-4xl sm:text-5xl text-[#F5F7FA]">Development and SEO, scoped as one engagement.</h1>
+        <p className="mt-5 max-w-2xl text-lg text-[#A8B1C2] leading-relaxed">
           Every service below is delivered by the same team that builds the site — so
           technical SEO decisions get made during development, not discovered in an
           audit six months after launch.
@@ -29,12 +29,12 @@ export default function ServicesPage() {
       </Section>
 
       <Section className="!pt-0">
-        <h2 className="font-display text-2xl">Development</h2>
+        <h2 className="font-display text-2xl text-[#F5F7FA]">Development</h2>
         <ServiceGrid items={devServices} />
       </Section>
 
       <Section className="!pt-0">
-        <h2 className="font-display text-2xl">SEO</h2>
+        <h2 className="font-display text-2xl text-[#F5F7FA]">SEO</h2>
         <ServiceGrid items={seoServices} />
       </Section>
     </>
@@ -43,16 +43,19 @@ export default function ServicesPage() {
 
 function ServiceGrid({ items }: { items: typeof services }) {
   return (
-    <div className="mt-8 grid gap-px overflow-hidden border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
+    <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {items.map((service) => (
         <Link
           key={service.slug}
           href={`/services/${service.slug}`}
-          className="group flex flex-col bg-surface p-7 transition-colors hover:bg-paper-dim"
+          className="group flex flex-col rounded-md border border-[#202938] bg-[#111827] p-7 transition-all duration-200 hover:border-[#3B82F6] hover:-translate-y-1 hover:shadow-[0_4px_24px_rgba(59,130,246,0.12)]"
         >
-          <h3 className="font-display text-xl">{service.title}</h3>
-          <p className="mt-2 flex-1 text-sm text-muted">{service.summary}</p>
-          <span className="mt-4 text-sm font-medium text-ink-soft group-hover:text-accent transition-colors">
+          <span className="text-xs font-semibold tracking-[0.14em] uppercase text-[#3B82F6]">
+            {service.category === "development" ? "Development" : "SEO"}
+          </span>
+          <h3 className="mt-2 font-display text-xl text-[#F5F7FA] group-hover:text-[#60A5FA] transition-colors">{service.title}</h3>
+          <p className="mt-2 flex-1 text-sm text-[#A8B1C2] leading-relaxed">{service.summary}</p>
+          <span className="mt-5 text-sm font-medium text-[#A8B1C2] group-hover:text-[#60A5FA] transition-colors">
             View service →
           </span>
         </Link>

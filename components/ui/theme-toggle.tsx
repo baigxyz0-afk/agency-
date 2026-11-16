@@ -51,7 +51,7 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
       type="button"
       onClick={toggle}
       aria-label={theme === "light" ? "Switch to dark mode" : "Switch to light mode"}
-      className={`flex h-9 w-9 shrink-0 items-center justify-center border border-border-strong text-ink-soft transition-colors hover:border-ink hover:text-ink ${className}`}
+      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-sm border border-[#202938] text-[#A8B1C2] transition-colors hover:border-[#3B82F6] hover:text-[#60A5FA] ${className}`}
     >
       {/* Render nothing meaningful until mounted, to avoid a server/client
           icon mismatch — the button is still there, just briefly blank. */}

@@ -1,31 +1,32 @@
 @import "tailwindcss";
 
 :root {
-  /* Core palette — dark, premium developer-agency theme */
-  --color-ink: #f8fafc;
-  --color-ink-soft: #cbd5e1;
-  --color-paper: #0b0f14;
-  --color-paper-dim: #111827;
-  --color-surface: #151d2b;
-  --color-border: #1f2937;
-  --color-border-strong: #334155;
-  --color-muted: #94a3b8;
-  --color-accent: #3b82f6;
-  --color-accent-dark: #2563eb;
-  --color-accent-soft: #152238;
-  --color-accent-green: #22c55e;
-  --color-accent-green-dark: #16a34a;
-  --color-accent-green-soft: #12241a;
-  --color-success: #22c55e;
-  --color-warning: #f59e0b;
-  --color-error: #ef4444;
+  /* Core palette — Premium dark Full-Stack Development + SEO agency theme */
+  --color-paper: #080B12;
+  --color-header: #0D111A;
+  --color-paper-dim: #0D111A;
+  --color-surface: #111827;
+  --color-ink: #F5F7FA;
+  --color-ink-soft: #A8B1C2;
+  --color-muted: #6B7280;
+  --color-accent: #3B82F6;
+  --color-accent-hover: #60A5FA;
+  --color-accent-dark: #2563EB;
+  --color-accent-soft: rgba(59, 130, 246, 0.08);
+  --color-border: #202938;
+  --color-border-dark: #151D2B;
+  --color-border-strong: #202938;
+  --color-accent-green: #22C55E;
+  --color-accent-green-dark: #16A34A;
+  --color-accent-green-soft: #0E2016;
+  --color-success: #22C55E;
+  --color-warning: #F59E0B;
+  --color-error: #EF4444;
 
-  /* Photo-block gradient stops for portfolio mockups — deliberately a step
-     lighter than --color-surface so illustrative "image" blocks still read
-     as distinct from the card behind them on a dark background. */
-  --color-photo-1: #24304a;
-  --color-photo-2: #1a2436;
-  --color-photo-3: #3a4a68;
+  /* Photo-block gradient stops for portfolio mockups */
+  --color-photo-1: #1E293B;
+  --color-photo-2: #111827;
+  --color-photo-3: #1E3A8A;
 
   /* Semantic tokens */
   --background: var(--color-paper);
@@ -38,39 +39,41 @@
   --gutter: 1.5rem;
 }
 
-/* Light theme — same structure and accent hue as the dark theme above, so
-   switching feels like a lighting change, not a different brand. Applied via
-   a `data-theme="light"` attribute on <html>, set before paint by the inline
-   script in layout.tsx (see ThemeToggle) to avoid a flash of the wrong theme. */
+/* Light theme fallback synced to dark palette to ensure consistency */
 :root[data-theme="light"] {
-  --color-ink: #0f172a;
-  --color-ink-soft: #475569;
-  --color-paper: #ffffff;
-  --color-paper-dim: #f1f5f9;
-  --color-surface: #ffffff;
-  --color-border: #e2e8f0;
-  --color-border-strong: #cbd5e1;
-  --color-muted: #64748b;
-  --color-accent: #2563eb;
-  --color-accent-dark: #1d4ed8;
-  --color-accent-soft: #eff6ff;
-  --color-accent-green: #16a34a;
-  --color-accent-green-dark: #15803d;
-  --color-accent-green-soft: #f0fdf4;
-  --color-success: #16a34a;
-  --color-warning: #d97706;
-  --color-error: #dc2626;
+  --color-paper: #080B12;
+  --color-header: #0D111A;
+  --color-paper-dim: #080B12;
+  --color-surface: #111827;
+  --color-ink: #F5F7FA;
+  --color-ink-soft: #A8B1C2;
+  --color-muted: #6B7280;
+  --color-accent: #3B82F6;
+  --color-accent-hover: #60A5FA;
+  --color-accent-dark: #2563EB;
+  --color-accent-soft: rgba(59, 130, 246, 0.08);
+  --color-border: #202938;
+  --color-border-dark: #151D2B;
+  --color-border-strong: #202938;
+  --color-accent-green: #22C55E;
+  --color-accent-green-dark: #16A34A;
+  --color-accent-green-soft: #0E2016;
+  --color-success: #22C55E;
+  --color-warning: #F59E0B;
+  --color-error: #EF4444;
 
-  --color-photo-1: #e2e8f0;
-  --color-photo-2: #cbd5e1;
-  --color-photo-3: #f1f5f9;
+  --color-photo-1: #1E293B;
+  --color-photo-2: #111827;
+  --color-photo-3: #1E3A8A;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-surface: var(--surface);
+  --color-header: var(--color-header);
   --color-border: var(--border);
+  --color-border-dark: var(--color-border-dark);
   --color-border-strong: var(--color-border-strong);
   --color-muted: var(--muted-foreground);
   --color-ink: var(--color-ink);
@@ -78,6 +81,7 @@
   --color-paper: var(--color-paper);
   --color-paper-dim: var(--color-paper-dim);
   --color-accent: var(--color-accent);
+  --color-accent-hover: var(--color-accent-hover);
   --color-accent-dark: var(--color-accent-dark);
   --color-accent-soft: var(--color-accent-soft);
   --color-accent-green: var(--color-accent-green);
@@ -96,8 +100,8 @@
   --breakpoint-xs: 30rem;
 }
 
-body {
-  background: var(--background);
+html, body {
+  background-color: #080B12;
   color: var(--foreground);
   font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
 }
@@ -136,13 +140,13 @@ body {
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid #3B82F6;
     outline-offset: 3px;
   }
 
   ::selection {
-    background: var(--color-accent-soft);
-    color: var(--color-ink);
+    background: rgba(59, 130, 246, 0.25);
+    color: #F5F7FA;
   }
 }
 
@@ -155,5 +159,23 @@ body {
 
   .text-balance {
     text-wrap: balance;
+  }
+
+  .gradient-subtle-blue {
+    background: linear-gradient(135deg, #3B82F6 0%, #60A5FA 100%);
+  }
+
+  .gradient-dark-bg {
+    background: linear-gradient(135deg, #080B12 0%, #0D1525 100%);
+  }
+
+  .card-hover-effect {
+    transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), border-color 220ms ease, box-shadow 220ms ease;
+  }
+
+  .card-hover-effect:hover {
+    transform: translateY(-3px);
+    border-color: #3B82F6;
+    box-shadow: 0 4px 24px -2px rgba(59, 130, 246, 0.14);
   }
 }

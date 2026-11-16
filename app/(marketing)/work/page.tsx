@@ -18,8 +18,8 @@ export default function WorkPage() {
       <Section className="!pb-10">
         <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Work", href: "/work" }]} />
         <Eyebrow>Work</Eyebrow>
-        <h1 className="max-w-2xl text-4xl sm:text-5xl">Selected work</h1>
-        <p className="mt-5 max-w-2xl text-lg text-ink-soft">
+        <h1 className="max-w-2xl text-4xl sm:text-5xl text-[#F5F7FA]">Selected work</h1>
+        <p className="mt-5 max-w-2xl text-lg text-[#A8B1C2] leading-relaxed">
           The projects below are demonstration builds that show how we approach a
           given problem and which technologies we&apos;d use — not completed client
           engagements. Real client work will replace these as it becomes available
@@ -33,13 +33,13 @@ export default function WorkPage() {
             <Link
               key={project.slug}
               href={`/work/${project.slug}`}
-              className="group block border border-border bg-surface transition-colors hover:border-ink"
+              className="group block rounded-md border border-[#202938] bg-[#111827] overflow-hidden transition-all duration-200 hover:border-[#3B82F6] hover:-translate-y-1 hover:shadow-[0_4px_24px_rgba(59,130,246,0.12)]"
             >
               <ProjectGraphic category={project.category} className="aspect-[4/3]" />
               <div className="p-6">
                 <Badge tone="demo">Demo Project</Badge>
-                <h2 className="mt-3 font-display text-lg">{project.title}</h2>
-                <p className="mt-2 text-sm text-muted">{project.industry} · {project.services.join(", ")}</p>
+                <h2 className="mt-3 font-display text-lg text-[#F5F7FA] group-hover:text-[#60A5FA] transition-colors">{project.title}</h2>
+                <p className="mt-2 text-sm text-[#A8B1C2]">{project.industry} · {project.services.join(", ")}</p>
               </div>
             </Link>
           ))}

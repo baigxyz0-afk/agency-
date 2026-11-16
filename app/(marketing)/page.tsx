@@ -27,14 +27,14 @@ export default function HomePage() {
   return (
     <>
       {/* Hero */}
-      <section className="border-b border-border">
+      <section className="border-b border-[#202938] bg-[#080B12]">
         <div className="container-agency grid gap-12 py-20 md:py-28 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
           <div>
             <Eyebrow>Full-Stack Development &amp; SEO Agency</Eyebrow>
-            <h1 className="text-balance text-4xl leading-[1.08] sm:text-5xl lg:text-[3.4rem]">
-              Full-Stack Development &amp; SEO for Businesses Ready to Grow.
+            <h1 className="text-balance text-4xl leading-[1.08] text-[#F5F7FA] sm:text-5xl lg:text-[3.4rem]">
+              Full-Stack Development &amp; SEO for Businesses <span className="text-[#3B82F6]">Ready to Grow</span>.
             </h1>
-            <p className="mt-6 max-w-xl text-lg text-ink-soft">
+            <p className="mt-6 max-w-xl text-lg text-[#A8B1C2] leading-relaxed">
               We design, build, optimize, and scale high-performance websites, web
               applications, and digital platforms — with development and SEO
               working from the same plan instead of two disconnected teams.
@@ -50,16 +50,16 @@ export default function HomePage() {
       </section>
 
       {/* Trust */}
-      <Section className="border-b border-border !py-14">
+      <Section className="border-b border-[#202938] bg-[#080B12] !py-14">
         {availableStats.length > 0 ? (
           <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
             {availableStats.map((stat) => (
               <div key={stat.label}>
-                <p className="font-display text-3xl text-ink">
+                <p className="font-display text-3xl text-[#F5F7FA]">
                   {stat.value}
                   {stat.suffix}
                 </p>
-                <p className="mt-1 text-sm text-muted">{stat.label}</p>
+                <p className="mt-1 text-sm text-[#6B7280]">{stat.label}</p>
               </div>
             ))}
           </div>
@@ -82,30 +82,30 @@ export default function HomePage() {
       </Section>
 
       {/* Services */}
-      <Section>
+      <Section className="bg-[#080B12]">
         <div className="max-w-2xl">
           <Eyebrow>Services</Eyebrow>
-          <h2 className="text-3xl sm:text-4xl">Development and SEO, under one roof.</h2>
-          <p className="mt-4 text-ink-soft">
+          <h2 className="text-3xl sm:text-4xl text-[#F5F7FA]">Development and SEO, under one roof.</h2>
+          <p className="mt-4 text-[#A8B1C2] leading-relaxed">
             Two disciplines that are usually sold separately, and usually suffer for it.
             We run them as one engagement so the site that gets built is also the site
             that ranks.
           </p>
         </div>
 
-        <div className="mt-12 grid gap-px overflow-hidden border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {[...devServices.slice(0, 3), ...seoServices.slice(0, 3)].map((service) => (
             <Link
               key={service.slug}
               href={`/services/${service.slug}`}
-              className="group flex flex-col bg-surface p-7 transition-colors hover:bg-paper-dim"
+              className="group flex flex-col rounded-md border border-[#202938] bg-[#111827] p-7 transition-all duration-200 hover:border-[#3B82F6] hover:-translate-y-1 hover:shadow-[0_4px_24px_rgba(59,130,246,0.12)]"
             >
-              <span className="text-xs font-medium tracking-[0.14em] uppercase text-accent">
+              <span className="text-xs font-semibold tracking-[0.14em] uppercase text-[#3B82F6]">
                 {service.category === "development" ? "Development" : "SEO"}
               </span>
-              <h3 className="mt-3 font-display text-xl text-ink">{service.title}</h3>
-              <p className="mt-2 flex-1 text-sm text-muted">{service.summary}</p>
-              <span className="mt-4 text-sm font-medium text-ink-soft group-hover:text-accent transition-colors">
+              <h3 className="mt-3 font-display text-xl text-[#F5F7FA] group-hover:text-[#60A5FA] transition-colors">{service.title}</h3>
+              <p className="mt-2 flex-1 text-sm text-[#A8B1C2] leading-relaxed">{service.summary}</p>
+              <span className="mt-5 text-sm font-medium text-[#A8B1C2] group-hover:text-[#60A5FA] transition-colors">
                 Learn more →
               </span>
             </Link>
@@ -118,12 +118,12 @@ export default function HomePage() {
       </Section>
 
       {/* Development expertise */}
-      <Section className="bg-paper-dim">
+      <Section className="border-y border-[#202938] bg-[#080B12]">
         <div className="grid gap-12 lg:grid-cols-2">
           <div>
             <Eyebrow>Development Expertise</Eyebrow>
-            <h2 className="text-3xl sm:text-4xl">A stack chosen for speed and longevity.</h2>
-            <p className="mt-4 max-w-md text-ink-soft">
+            <h2 className="text-3xl sm:text-4xl text-[#F5F7FA]">A stack chosen for speed and longevity.</h2>
+            <p className="mt-4 max-w-md text-[#A8B1C2] leading-relaxed">
               We standardize on a small set of technologies we can stand behind in
               production, not the widest possible list of buzzwords.
             </p>
@@ -138,10 +138,10 @@ export default function HomePage() {
       </Section>
 
       {/* SEO expertise */}
-      <Section>
+      <Section className="bg-[#080B12]">
         <Eyebrow>SEO Expertise</Eyebrow>
-        <h2 className="max-w-xl text-3xl sm:text-4xl">SEO built into the platform, not layered on after.</h2>
-        <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        <h2 className="max-w-xl text-3xl sm:text-4xl text-[#F5F7FA]">SEO built into the platform, not layered on after.</h2>
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           <SeoPillar
             title="Technical SEO"
             items={["Crawlability", "Indexation", "Schema", "Core Web Vitals"]}
@@ -166,35 +166,35 @@ export default function HomePage() {
       </Section>
 
       {/* Industries */}
-      <Section className="bg-paper-dim">
+      <Section className="border-y border-[#202938] bg-[#080B12]">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
             <Eyebrow>Industries</Eyebrow>
-            <h2 className="text-3xl sm:text-4xl">Built for how each industry actually converts.</h2>
+            <h2 className="text-3xl sm:text-4xl text-[#F5F7FA]">Built for how each industry actually converts.</h2>
           </div>
           <Button href="/industries" variant="secondary">All Industries</Button>
         </div>
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {industries.slice(0, 6).map((industry) => (
             <Link
               key={industry.slug}
               href={`/industries/${industry.slug}`}
-              className="border border-border bg-surface p-6 transition-colors hover:border-ink"
+              className="group rounded-md border border-[#202938] bg-[#111827] p-6 transition-all duration-200 hover:border-[#3B82F6] hover:-translate-y-1 hover:shadow-[0_4px_24px_rgba(59,130,246,0.12)]"
             >
-              <h3 className="font-display text-lg">{industry.name}</h3>
-              <p className="mt-2 text-sm text-muted line-clamp-3">{industry.heroSummary}</p>
+              <h3 className="font-display text-lg text-[#F5F7FA] group-hover:text-[#60A5FA] transition-colors">{industry.name}</h3>
+              <p className="mt-2 text-sm text-[#A8B1C2] line-clamp-3 leading-relaxed">{industry.heroSummary}</p>
             </Link>
           ))}
         </div>
       </Section>
 
       {/* Portfolio preview */}
-      <Section>
+      <Section className="bg-[#080B12]">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
             <Eyebrow>Selected Work</Eyebrow>
-            <h2 className="text-3xl sm:text-4xl">Demonstration projects</h2>
-            <p className="mt-3 max-w-xl text-ink-soft">
+            <h2 className="text-3xl sm:text-4xl text-[#F5F7FA]">Demonstration projects</h2>
+            <p className="mt-3 max-w-xl text-[#A8B1C2] leading-relaxed">
               The projects below are demonstration builds illustrating our approach and
               technology choices, not completed client engagements.
             </p>
@@ -206,13 +206,13 @@ export default function HomePage() {
             <Link
               key={project.slug}
               href={`/work/${project.slug}`}
-              className="group block border border-border bg-surface transition-colors hover:border-ink"
+              className="group block rounded-md border border-[#202938] bg-[#111827] overflow-hidden transition-all duration-200 hover:border-[#3B82F6] hover:-translate-y-1 hover:shadow-[0_4px_24px_rgba(59,130,246,0.12)]"
             >
               <ProjectGraphic category={project.category} className="aspect-[4/3]" />
               <div className="p-6">
                 <Badge tone="demo">Demo Project</Badge>
-                <h3 className="mt-3 font-display text-lg">{project.title}</h3>
-                <p className="mt-2 text-sm text-muted">{project.industry}</p>
+                <h3 className="mt-3 font-display text-lg text-[#F5F7FA] group-hover:text-[#60A5FA] transition-colors">{project.title}</h3>
+                <p className="mt-2 text-sm text-[#A8B1C2]">{project.industry}</p>
               </div>
             </Link>
           ))}
@@ -220,15 +220,18 @@ export default function HomePage() {
       </Section>
 
       {/* Process teaser */}
-      <Section className="bg-paper-dim">
+      <Section className="border-y border-[#202938] bg-[#080B12]">
         <Eyebrow>Process</Eyebrow>
-        <h2 className="max-w-xl text-3xl sm:text-4xl">A documented six-step process.</h2>
+        <h2 className="max-w-xl text-3xl sm:text-4xl text-[#F5F7FA]">A documented six-step process.</h2>
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {processSteps.map((step) => (
-            <div key={step.slug} className="border border-border bg-surface p-6">
-              <span className="font-display text-2xl text-accent">{step.number}</span>
-              <h3 className="mt-2 font-display text-lg">{step.title}</h3>
-              <p className="mt-2 text-sm text-muted">{step.summary}</p>
+            <div
+              key={step.slug}
+              className="rounded-md border border-[#202938] bg-[#111827] p-6 transition-all duration-200 hover:border-[#3B82F6] hover:-translate-y-1 hover:shadow-[0_4px_24px_rgba(59,130,246,0.12)]"
+            >
+              <span className="font-display text-2xl text-[#3B82F6] font-semibold">{step.number}</span>
+              <h3 className="mt-2 font-display text-lg text-[#F5F7FA]">{step.title}</h3>
+              <p className="mt-2 text-sm text-[#A8B1C2] leading-relaxed">{step.summary}</p>
             </div>
           ))}
         </div>
@@ -238,11 +241,11 @@ export default function HomePage() {
       </Section>
 
       {/* CTA */}
-      <Section className="!py-20 text-center">
-        <h2 className="mx-auto max-w-2xl text-balance text-3xl sm:text-4xl">
+      <Section className="!py-20 text-center bg-[#080B12]">
+        <h2 className="mx-auto max-w-2xl text-balance text-3xl sm:text-4xl text-[#F5F7FA]">
           Ready to discuss a website, application, or SEO engagement?
         </h2>
-        <p className="mx-auto mt-4 max-w-xl text-ink-soft">
+        <p className="mx-auto mt-4 max-w-xl text-[#A8B1C2] leading-relaxed">
           Tell us what you&apos;re building or what&apos;s underperforming — we&apos;ll follow up
           with next steps.
         </p>
@@ -257,9 +260,9 @@ export default function HomePage() {
 
 function TrustStatement({ title, body }: { title: string; body: string }) {
   return (
-    <div className="border-l-2 border-accent pl-5">
-      <h3 className="font-display text-lg">{title}</h3>
-      <p className="mt-1.5 text-sm text-muted">{body}</p>
+    <div className="border-l-2 border-[#3B82F6] pl-5">
+      <h3 className="font-display text-lg text-[#F5F7FA]">{title}</h3>
+      <p className="mt-1.5 text-sm text-[#A8B1C2] leading-relaxed">{body}</p>
     </div>
   );
 }
@@ -267,10 +270,13 @@ function TrustStatement({ title, body }: { title: string; body: string }) {
 function ExpertiseGroup({ title, items }: { title: string; items: string[] }) {
   return (
     <div>
-      <dt className="text-xs font-medium tracking-[0.14em] uppercase text-muted">{title}</dt>
+      <dt className="text-xs font-semibold tracking-[0.14em] uppercase text-[#3B82F6]">{title}</dt>
       <dd className="mt-3 flex flex-wrap gap-2">
         {items.map((item) => (
-          <span key={item} className="border border-border-strong px-3 py-1.5 text-sm text-ink-soft">
+          <span
+            key={item}
+            className="rounded border border-[#202938] bg-[#111827] px-3 py-1.5 text-sm text-[#A8B1C2] transition-colors hover:border-[#3B82F6] hover:text-[#F5F7FA]"
+          >
             {item}
           </span>
         ))}
@@ -281,11 +287,15 @@ function ExpertiseGroup({ title, items }: { title: string; items: string[] }) {
 
 function SeoPillar({ title, items, href }: { title: string; items: string[]; href: string }) {
   return (
-    <Link href={href} className="block border border-border bg-surface p-6 transition-colors hover:border-ink">
-      <h3 className="font-display text-lg">{title}</h3>
-      <ul className="mt-3 space-y-1.5">
+    <Link
+      href={href}
+      className="group block rounded-md border border-[#202938] bg-[#111827] p-6 transition-all duration-200 hover:border-[#3B82F6] hover:-translate-y-1 hover:shadow-[0_4px_24px_rgba(59,130,246,0.12)]"
+    >
+      <h3 className="font-display text-lg text-[#F5F7FA] group-hover:text-[#60A5FA] transition-colors">{title}</h3>
+      <ul className="mt-4 space-y-2">
         {items.map((item) => (
-          <li key={item} className="text-sm text-muted">
+          <li key={item} className="flex items-center gap-2 text-sm text-[#A8B1C2]">
+            <span className="h-1 w-1 rounded-full bg-[#3B82F6]" />
             {item}
           </li>
         ))}
@@ -297,42 +307,125 @@ function SeoPillar({ title, items, href }: { title: string; items: string[]; hre
 function BrowserMockup() {
   return (
     <div className="relative">
-      <div className="border border-border-strong bg-surface shadow-[8px_8px_0_0_var(--color-accent)]">
-        <div className="flex items-center gap-1.5 border-b border-border px-4 py-3">
-          <span className="h-2.5 w-2.5 rounded-full border border-border-strong" />
-          <span className="h-2.5 w-2.5 rounded-full border border-border-strong" />
-          <span className="h-2.5 w-2.5 rounded-full border border-border-strong" />
-        </div>
-        <div className="grid grid-cols-3 gap-3 p-4">
-          <div className="col-span-2 space-y-3">
-            <div className="relative h-24 overflow-hidden bg-border-strong">
-              <Image
-                src="https://images.unsplash.com/photo-1511376979163-f804dff7ad7b?w=640&h=320&fit=crop&auto=format"
-                alt=""
-                fill
-                sizes="400px"
-                className="object-cover"
-              />
-            </div>
-            <div className="h-3 w-3/4 bg-border-strong" />
-            <div className="h-3 w-1/2 bg-border-strong" />
+      <div className="rounded-lg border border-[#202938] bg-[#111827] shadow-[0_20px_50px_rgba(8,11,18,0.7)] overflow-hidden">
+        {/* Top window bar */}
+        <div className="flex items-center justify-between border-b border-[#202938] bg-[#0D111A] px-4 py-3">
+          <div className="flex items-center gap-2">
+            <span className="h-2.5 w-2.5 rounded-full bg-[#202938]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#202938]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#202938]" />
           </div>
-          <div className="space-y-3">
-            <div className="h-16 bg-accent/25" />
-            <div className="h-16 bg-border-strong" />
+          <div className="flex items-center gap-2 rounded bg-[#111827] px-3 py-1 border border-[#151D2B] text-[11px] text-[#A8B1C2]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#3B82F6]" />
+            fieldstonedigital.com/analytics
           </div>
+          <div className="text-[11px] text-[#6B7280]">v2.4</div>
         </div>
-        <div className="grid grid-cols-4 gap-3 border-t border-border p-4">
-          {[62, 84, 45, 73].map((h, i) => (
-            <div key={i} className="flex h-20 items-end">
-              <div className="w-full bg-accent" style={{ height: `${h}%` }} />
+
+        {/* Dashboard surface */}
+        <div className="bg-[#0D111A] p-5 space-y-3.5">
+          {/* Metrics row */}
+          <div className="grid grid-cols-3 gap-3">
+            <div className="rounded border border-[#202938] bg-[#111827] p-3">
+              <span className="text-[10px] font-medium uppercase tracking-wider text-[#6B7280]">Performance</span>
+              <p className="mt-1 font-display text-lg text-[#F5F7FA]">99.8%</p>
+              <div className="mt-1 flex items-center gap-1 text-[10px] text-[#60A5FA]">
+                <span>↑ 14.2%</span>
+                <span className="text-[#6B7280]">TTFB</span>
+              </div>
             </div>
-          ))}
+            <div className="rounded border border-[#202938] bg-[#111827] p-3">
+              <span className="text-[10px] font-medium uppercase tracking-wider text-[#6B7280]">Organic SEO</span>
+              <p className="mt-1 font-display text-lg text-[#F5F7FA]">42.8k</p>
+              <div className="mt-1 flex items-center gap-1 text-[#60A5FA]">
+                <span>↑ 28.4%</span>
+                <span className="text-[#6B7280]">clicks</span>
+              </div>
+            </div>
+            <div className="rounded border border-[#202938] bg-[#111827] p-3">
+              <span className="text-[10px] font-medium uppercase tracking-wider text-[#6B7280]">Index Rate</span>
+              <p className="mt-1 font-display text-lg text-[#F5F7FA]">100%</p>
+              <div className="mt-1 flex items-center gap-1 text-[#3B82F6]">
+                <span>Verified</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Deployment info & build health */}
+          <div className="grid grid-cols-3 gap-3">
+            <div className="col-span-2 rounded border border-[#202938] bg-[#111827] p-3.5 space-y-2.5">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-medium text-[#F5F7FA]">Production Deployment</span>
+                <span className="rounded bg-[#151D2B] px-2 py-0.5 text-[10px] font-medium text-[#60A5FA] border border-[#202938]">Active</span>
+              </div>
+              <div className="h-1.5 w-full rounded-full bg-[#151D2B] overflow-hidden">
+                <div className="h-full w-4/5 rounded-full bg-gradient-to-r from-[#3B82F6] to-[#60A5FA]" />
+              </div>
+              <div className="flex justify-between text-[11px] text-[#A8B1C2]">
+                <span>Next.js · Edge Runtime</span>
+                <span className="text-[#6B7280]">12ms TTFB</span>
+              </div>
+            </div>
+            <div className="rounded border border-[#202938] bg-[#111827] p-3 flex flex-col justify-between">
+              <span className="text-[10px] font-medium uppercase tracking-wider text-[#6B7280]">Build Status</span>
+              <div>
+                <p className="text-sm font-semibold text-[#F5F7FA]">Optimized</p>
+                <p className="text-[10px] text-[#A8B1C2]">Zero CLS / INP Pass</p>
+              </div>
+            </div>
+          </div>
+
+          {/* Bar chart area */}
+          <div className="rounded border border-[#202938] bg-[#111827] p-4">
+            <div className="flex items-center justify-between mb-3">
+              <span className="text-xs font-medium text-[#F5F7FA]">Search Visibility &amp; Performance</span>
+              <div className="flex items-center gap-3 text-[10px] text-[#A8B1C2]">
+                <span className="flex items-center gap-1">
+                  <span className="h-2 w-2 rounded-full bg-[#3B82F6]" />
+                  Optimization
+                </span>
+                <span className="flex items-center gap-1">
+                  <span className="h-2 w-2 rounded-full bg-[#60A5FA]" />
+                  Growth
+                </span>
+              </div>
+            </div>
+            <div className="grid grid-cols-6 gap-2 pt-2 items-end h-20">
+              {[
+                { h: "60%", alt: "45%" },
+                { h: "75%", alt: "60%" },
+                { h: "90%", alt: "70%" },
+                { h: "82%", alt: "68%" },
+                { h: "96%", alt: "85%" },
+                { h: "100%", alt: "92%" },
+              ].map((bar, i) => (
+                <div key={i} className="flex h-full flex-col justify-end gap-1">
+                  <div
+                    className="w-full rounded-t-sm bg-[#60A5FA]/40 transition-all hover:bg-[#60A5FA]"
+                    style={{ height: bar.alt }}
+                  />
+                  <div
+                    className="w-full rounded-t-sm bg-[#3B82F6] transition-all hover:bg-[#60A5FA]"
+                    style={{ height: bar.h }}
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
-      <div className="absolute -bottom-5 -right-5 hidden border border-border-strong bg-ink px-4 py-3 text-paper shadow-[6px_6px_0_0_var(--color-accent)] sm:block">
-        <p className="text-xs tracking-wide text-paper/60">Core Web Vitals</p>
-        <p className="font-display text-lg">All Green</p>
+
+      {/* Floating badge */}
+      <div className="absolute -bottom-4 -right-4 hidden rounded-lg border border-[#202938] bg-[#111827] px-4 py-3 text-[#F5F7FA] shadow-[0_10px_30px_rgba(8,11,18,0.8)] sm:flex sm:items-center sm:gap-3">
+        <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#151D2B] border border-[#202938] text-[#3B82F6]">
+          <svg viewBox="0 0 20 20" fill="currentColor" className="h-5 w-5">
+            <path fillRule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clipRule="evenodd" />
+          </svg>
+        </div>
+        <div>
+          <p className="text-[11px] font-medium tracking-wide uppercase text-[#A8B1C2]">Core Web Vitals</p>
+          <p className="font-display text-base text-[#F5F7FA]">All Green · 100/100</p>
+        </div>
       </div>
     </div>
   );

@@ -22,11 +22,11 @@ export default function ResourcesPage() {
       </p>
 
       {resources.length === 0 ? (
-        <div className="mt-14 border border-border bg-paper-dim p-10 text-center">
-          <h2 className="font-display text-xl">Articles are in progress</h2>
-          <p className="mx-auto mt-3 max-w-md text-muted">
+        <div className="mt-14 rounded-md border border-[#202938] bg-[#111827] p-10 text-center">
+          <h2 className="font-display text-xl text-[#F5F7FA]">Articles are in progress</h2>
+          <p className="mx-auto mt-3 max-w-md text-[#A8B1C2]">
             We&apos;d rather publish nothing than publish filler. Check back soon, or{" "}
-            <Link href="/contact" className="underline underline-offset-4 decoration-border-strong hover:text-accent">
+            <Link href="/contact" className="underline underline-offset-4 decoration-[#202938] text-[#3B82F6] hover:text-[#60A5FA] transition-colors">
               get in touch
             </Link>{" "}
             if there&apos;s a specific topic you want us to cover.
@@ -35,10 +35,14 @@ export default function ResourcesPage() {
       ) : (
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {resources.map((r) => (
-            <Link key={r.slug} href={`/resources/${r.slug}`} className="border border-border bg-surface p-6 hover:border-ink">
-              <span className="text-xs font-medium uppercase tracking-[0.14em] text-accent">{r.category}</span>
-              <h2 className="mt-3 font-display text-lg">{r.title}</h2>
-              <p className="mt-2 text-sm text-muted">{r.summary}</p>
+            <Link
+              key={r.slug}
+              href={`/resources/${r.slug}`}
+              className="group block rounded-md border border-[#202938] bg-[#111827] p-6 transition-all duration-200 hover:border-[#3B82F6] hover:-translate-y-1 hover:shadow-[0_4px_24px_rgba(59,130,246,0.12)]"
+            >
+              <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#3B82F6]">{r.category}</span>
+              <h2 className="mt-3 font-display text-lg text-[#F5F7FA] group-hover:text-[#60A5FA] transition-colors">{r.title}</h2>
+              <p className="mt-2 text-sm text-[#A8B1C2] line-clamp-3 leading-relaxed">{r.summary}</p>
             </Link>
           ))}
         </div>

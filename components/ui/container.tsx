@@ -14,7 +14,7 @@ export function Section({
   id?: string;
 }) {
   return (
-    <section id={id} className={`py-16 md:py-24 ${className}`}>
+    <section id={id} className={`py-16 md:py-24 bg-[#080B12] ${className}`}>
       <Container>{children}</Container>
     </section>
   );
@@ -22,7 +22,7 @@ export function Section({
 
 export function Eyebrow({ children }: { children: ReactNode }) {
   return (
-    <p className="text-xs font-medium tracking-[0.18em] uppercase text-accent mb-4">
+    <p className="text-xs font-semibold tracking-[0.18em] uppercase text-[#3B82F6] mb-4">
       {children}
     </p>
   );

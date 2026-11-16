@@ -5,14 +5,14 @@ import { createAgencyAction } from "@/app/admin/actions/agencies";
 import { initialActionState } from "@/lib/admin-form-state";
 
 const inputClasses =
-  "w-full border border-border-strong bg-surface px-2.5 py-1.5 text-xs text-ink placeholder:text-muted focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-1";
+  "w-full rounded-sm border border-[#202938] bg-[#0D111A] px-2.5 py-1.5 text-xs text-[#F5F7FA] placeholder:text-[#6B7280] transition-colors focus:border-[#3B82F6] focus:outline-none focus:ring-1 focus:ring-[#3B82F6]";
 
 export function QuickAddAgencyForm() {
   const [state, formAction, isPending] = useActionState(createAgencyAction, initialActionState);
 
   return (
     <form action={formAction} className="space-y-2.5">
-      <p className="text-xs font-medium tracking-[0.14em] uppercase text-muted">Quick Add Agency</p>
+      <p className="text-xs font-semibold tracking-[0.14em] uppercase text-[#3B82F6]">Quick Add Agency</p>
 
       <input name="name" type="text" placeholder="Agency name" required className={inputClasses} />
       {state.fieldErrors.name && <p className="text-xs text-error">{state.fieldErrors.name}</p>}
@@ -45,7 +45,7 @@ export function QuickAddAgencyForm() {
       <button
         type="submit"
         disabled={isPending}
-        className="w-full border border-ink bg-ink px-3 py-1.5 text-xs font-medium text-paper disabled:opacity-50"
+        className="w-full rounded-sm bg-[#F5F7FA] px-3 py-1.5 text-xs font-semibold text-[#080B12] hover:bg-[#60A5FA] hover:shadow-[0_0_12px_rgba(96,165,250,0.3)] transition-all duration-200 disabled:opacity-50"
       >
         {isPending ? "Adding…" : "Add Agency"}
       </button>

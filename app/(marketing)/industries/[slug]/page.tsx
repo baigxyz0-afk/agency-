@@ -65,8 +65,8 @@ export default async function IndustryDetailPage({ params }: Props) {
           ]}
         />
         <Eyebrow>Industry</Eyebrow>
-        <h1 className="max-w-2xl text-4xl sm:text-5xl">{industry.name} Web Development &amp; SEO Services</h1>
-        <p className="mt-5 max-w-2xl text-lg text-ink-soft">{industry.heroSummary}</p>
+        <h1 className="max-w-2xl text-4xl sm:text-5xl text-[#F5F7FA]">{industry.name} Web Development &amp; SEO Services</h1>
+        <p className="mt-5 max-w-2xl text-lg text-[#A8B1C2] leading-relaxed">{industry.heroSummary}</p>
         <div className="mt-8 flex gap-4">
           <Button href="/contact">Discuss Your {industry.name} Project</Button>
         </div>
@@ -74,9 +74,9 @@ export default async function IndustryDetailPage({ params }: Props) {
 
       <Section className="!pt-0 space-y-14">
         <div className="max-w-3xl">
-          <h2 className="font-display text-2xl">Overview</h2>
+          <h2 className="font-display text-2xl text-[#F5F7FA]">Overview</h2>
           {industry.overview.map((p, i) => (
-            <p key={i} className="mt-4 text-ink-soft leading-relaxed">{p}</p>
+            <p key={i} className="mt-4 text-[#A8B1C2] leading-relaxed">{p}</p>
           ))}
         </div>
 
@@ -88,10 +88,10 @@ export default async function IndustryDetailPage({ params }: Props) {
         <TwoColList title="Local SEO Strategy" items={industry.localSeoStrategy} />
 
         <div>
-          <h2 className="font-display text-2xl">Relevant Technologies</h2>
+          <h2 className="font-display text-2xl text-[#F5F7FA]">Relevant Technologies</h2>
           <div className="mt-4 flex flex-wrap gap-2">
             {industry.technologies.map((tech) => (
-              <span key={tech} className="border border-border-strong bg-paper-dim px-3 py-1.5 text-sm">
+              <span key={tech} className="rounded border border-[#202938] bg-[#111827] px-3 py-1.5 text-sm text-[#A8B1C2]">
                 {tech}
               </span>
             ))}
@@ -99,11 +99,11 @@ export default async function IndustryDetailPage({ params }: Props) {
         </div>
 
         <div>
-          <h2 className="font-display text-2xl">Example Project Types</h2>
+          <h2 className="font-display text-2xl text-[#F5F7FA]">Example Project Types</h2>
           <ul className="mt-4 space-y-2.5 max-w-2xl">
             {industry.projectTypes.map((item) => (
-              <li key={item} className="flex gap-3 text-ink-soft">
-                <span aria-hidden="true" className="mt-2.5 h-1.5 w-1.5 shrink-0 bg-accent" />
+              <li key={item} className="flex gap-3 text-[#A8B1C2]">
+                <span aria-hidden="true" className="mt-2.5 h-1.5 w-1.5 shrink-0 bg-[#3B82F6]" />
                 {item}
               </li>
             ))}
@@ -114,22 +114,22 @@ export default async function IndustryDetailPage({ params }: Props) {
 
         {industry.faqs.length > 0 && (
           <div className="max-w-3xl">
-            <h2 className="font-display text-2xl">Frequently Asked Questions</h2>
-            <div className="mt-4 divide-y divide-border border-y border-border">
+            <h2 className="font-display text-2xl text-[#F5F7FA]">Frequently Asked Questions</h2>
+            <div className="mt-4 divide-y divide-[#202938] border-y border-[#202938]">
               {industry.faqs.map((faq) => (
                 <details key={faq.question} className="group py-4">
-                  <summary className="cursor-pointer list-none font-medium text-ink marker:content-none">
+                  <summary className="cursor-pointer list-none font-medium text-[#F5F7FA] hover:text-[#60A5FA] transition-colors marker:content-none">
                     {faq.question}
                   </summary>
-                  <p className="mt-3 text-ink-soft leading-relaxed">{faq.answer}</p>
+                  <p className="mt-3 text-[#A8B1C2] leading-relaxed">{faq.answer}</p>
                 </details>
               ))}
             </div>
           </div>
         )}
 
-        <div className="border border-border bg-paper-dim p-8 text-center">
-          <h2 className="font-display text-2xl">Ready to discuss a {industry.name.toLowerCase()} project?</h2>
+        <div className="rounded-md border border-[#202938] bg-[#111827] p-8 text-center">
+          <h2 className="font-display text-2xl text-[#F5F7FA]">Ready to discuss a {industry.name.toLowerCase()} project?</h2>
           <div className="mt-6 flex justify-center gap-4">
             <Button href="/contact">Request a Project Consultation</Button>
             <Button href="/work" variant="secondary">View Our Work</Button>
@@ -143,11 +143,11 @@ export default async function IndustryDetailPage({ params }: Props) {
 function TwoColList({ title, items }: { title: string; items: string[] }) {
   return (
     <div>
-      <h2 className="font-display text-2xl">{title}</h2>
+      <h2 className="font-display text-2xl text-[#F5F7FA]">{title}</h2>
       <ul className="mt-4 grid gap-2.5 sm:grid-cols-2">
         {items.map((item) => (
-          <li key={item} className="flex gap-3 text-ink-soft">
-            <span aria-hidden="true" className="mt-2.5 h-1.5 w-1.5 shrink-0 bg-accent" />
+          <li key={item} className="flex gap-3 text-[#A8B1C2]">
+            <span aria-hidden="true" className="mt-2.5 h-1.5 w-1.5 shrink-0 bg-[#3B82F6]" />
             {item}
           </li>
         ))}

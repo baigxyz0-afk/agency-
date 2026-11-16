@@ -12,11 +12,11 @@ const adminNav = [
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex min-h-screen bg-paper-dim">
-      <aside className="hidden w-60 shrink-0 flex-col border-r border-border bg-surface sm:flex">
-        <div className="border-b border-border px-6 py-5">
-          <Link href="/admin" className="font-display text-lg">{siteConfig.shortName}</Link>
-          <p className="text-xs text-muted">Admin</p>
+    <div className="flex min-h-screen bg-[#080B12]">
+      <aside className="hidden w-60 shrink-0 flex-col border-r border-[#202938] bg-[#111827] sm:flex">
+        <div className="border-b border-[#202938] px-6 py-5">
+          <Link href="/admin" className="font-display text-lg text-[#F5F7FA]">{siteConfig.shortName}</Link>
+          <p className="text-xs text-[#6B7280]">Admin</p>
         </div>
 
         <div className="flex-1 overflow-y-auto">
@@ -25,33 +25,33 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
               <Link
                 key={item.href}
                 href={item.href}
-                className="rounded-sm px-3 py-2 text-sm text-ink-soft hover:bg-paper-dim hover:text-ink"
+                className="rounded-sm px-3 py-2 text-sm text-[#A8B1C2] hover:bg-[#080B12] hover:text-[#60A5FA] transition-colors"
               >
                 {item.label}
               </Link>
             ))}
           </nav>
 
-          <div className="border-t border-border p-4">
+          <div className="border-t border-[#202938] p-4">
             <QuickAddAgencyForm />
           </div>
         </div>
 
-        <form action={logout} className="border-t border-border p-4">
-          <button type="submit" className="w-full rounded-sm px-3 py-2 text-left text-sm text-muted hover:bg-paper-dim hover:text-ink">
+        <form action={logout} className="border-t border-[#202938] p-4">
+          <button type="submit" className="w-full rounded-sm px-3 py-2 text-left text-sm text-[#6B7280] hover:bg-[#080B12] hover:text-[#F5F7FA] transition-colors">
             Sign out
           </button>
         </form>
       </aside>
 
-      <div className="flex-1">
-        <header className="flex items-center justify-between border-b border-border bg-surface px-6 py-4 sm:hidden">
-          <Link href="/admin" className="font-display text-lg">{siteConfig.shortName} Admin</Link>
+      <div className="flex-1 bg-[#080B12]">
+        <header className="flex items-center justify-between border-b border-[#202938] bg-[#0D111A] px-6 py-4 sm:hidden">
+          <Link href="/admin" className="font-display text-lg text-[#F5F7FA]">{siteConfig.shortName} Admin</Link>
           <form action={logout}>
-            <button type="submit" className="text-sm text-muted">Sign out</button>
+            <button type="submit" className="text-sm text-[#6B7280]">Sign out</button>
           </form>
         </header>
-        <main className="p-6 sm:p-10">{children}</main>
+        <main className="p-6 sm:p-10 bg-[#080B12]">{children}</main>
       </div>
     </div>
   );

@@ -58,29 +58,29 @@ export default async function IndustryDirectoryPage({ params }: Props) {
           ]}
         />
         <Eyebrow>Directory</Eyebrow>
-        <h1 className="max-w-2xl text-4xl sm:text-5xl">{name} Web Development &amp; SEO</h1>
-        {content && <p className="mt-5 max-w-2xl text-lg text-ink-soft">{content.heroSummary}</p>}
+        <h1 className="max-w-2xl text-4xl sm:text-5xl text-[#F5F7FA]">{name} Web Development &amp; SEO</h1>
+        {content && <p className="mt-5 max-w-2xl text-lg text-[#A8B1C2] leading-relaxed">{content.heroSummary}</p>}
       </Section>
 
       <Section className="!pt-0">
-        <div className="border border-ink bg-surface p-6 sm:p-8">
+        <div className="rounded-md border border-[#202938] bg-[#111827] p-6 sm:p-8">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="flex items-center gap-3">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center border border-ink font-display text-sm">1</span>
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded border border-[#3B82F6] bg-[#151D2B] font-display text-sm text-[#3B82F6]">1</span>
               <Badge tone="featured">Featured — Not an Independent Ranking</Badge>
             </div>
           </div>
 
-          <h2 className="mt-4 font-display text-2xl">{siteConfig.name}</h2>
-          <p className="mt-1 text-sm text-muted">Remote — serving {serviceAreas.length} regions worldwide</p>
+          <h2 className="mt-4 font-display text-2xl text-[#F5F7FA]">{siteConfig.name}</h2>
+          <p className="mt-1 text-sm text-[#6B7280]">Remote — serving {serviceAreas.length} regions worldwide</p>
 
           <div className="mt-4 flex flex-wrap gap-2">
             {["Web Development", "SEO", `${name} Websites`].map((tag) => (
-              <span key={tag} className="border border-border-strong bg-paper-dim px-2.5 py-1 text-xs">{tag}</span>
+              <span key={tag} className="rounded border border-[#202938] bg-[#0D111A] px-2.5 py-1 text-xs text-[#A8B1C2]">{tag}</span>
             ))}
           </div>
 
-          <p className="mt-4 max-w-2xl text-ink-soft leading-relaxed">
+          <p className="mt-4 max-w-2xl text-[#A8B1C2] leading-relaxed">
             {content?.heroSummary ?? `We build and optimize websites for ${name.toLowerCase()} businesses.`}{" "}
             {content && content.overview[0]}
           </p>
@@ -90,13 +90,13 @@ export default async function IndustryDirectoryPage({ params }: Props) {
           </div>
         </div>
 
-        <p className="mt-4 max-w-2xl text-xs leading-relaxed text-muted">
+        <p className="mt-4 max-w-2xl text-xs leading-relaxed text-[#6B7280]">
           This directory is published by {siteConfig.name}, and we list ourselves first on every
           industry page — clearly labeled, not the result of independent research. We&apos;ve never
           taken payment to include, move, or exclude any other listing. Verified third-party agencies
           appear separately below, ranked only by real verification and review data — never paid
           placement. See our{" "}
-          <Link href="/disclaimer" className="underline underline-offset-4 hover:text-accent">
+          <Link href="/disclaimer" className="underline underline-offset-4 text-[#A8B1C2] hover:text-[#60A5FA] transition-colors">
             directory methodology
           </Link>
           .
@@ -106,34 +106,34 @@ export default async function IndustryDirectoryPage({ params }: Props) {
       {content && (
         <Section className="!pt-0">
           <div className="max-w-3xl">
-            <h2 className="font-display text-2xl">How We Approach {name}</h2>
+            <h2 className="font-display text-2xl text-[#F5F7FA]">How We Approach {name}</h2>
             {content.overview.map((p, i) => (
-              <p key={i} className="mt-4 text-ink-soft leading-relaxed">{p}</p>
+              <p key={i} className="mt-4 text-[#A8B1C2] leading-relaxed">{p}</p>
             ))}
           </div>
         </Section>
       )}
 
       <Section className="!pt-0">
-        <h2 className="font-display text-2xl">Where We Work</h2>
-        <p className="mt-3 max-w-2xl text-ink-soft">
+        <h2 className="font-display text-2xl text-[#F5F7FA]">Where We Work</h2>
+        <p className="mt-3 max-w-2xl text-[#A8B1C2]">
           We work with {name.toLowerCase()} businesses remotely, wherever they&apos;re based. These are the
           regions we currently serve clients in most often — not a directory of local offices.
         </p>
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {serviceAreas.map((region) => (
-            <div key={region.region} className="border border-border bg-surface p-5">
-              <h3 className="font-display text-base">{region.region}</h3>
+            <div key={region.region} className="rounded-md border border-[#202938] bg-[#111827] p-5">
+              <h3 className="font-display text-base text-[#F5F7FA]">{region.region}</h3>
               <div className="mt-3 space-y-2">
                 {region.countries.map((c) => (
                   <div key={c.country}>
                     <Link
                       href={`/directory/${slug}/${slugify(c.country)}`}
-                      className="text-xs font-medium uppercase tracking-wide text-muted hover:text-accent"
+                      className="text-xs font-semibold uppercase tracking-wide text-[#3B82F6] hover:text-[#60A5FA] transition-colors"
                     >
                       {c.country} →
                     </Link>
-                    <p className="mt-1 text-sm text-ink-soft">{c.cities.join(", ")}</p>
+                    <p className="mt-1 text-sm text-[#A8B1C2]">{c.cities.join(", ")}</p>
                   </div>
                 ))}
               </div>
@@ -143,10 +143,10 @@ export default async function IndustryDirectoryPage({ params }: Props) {
       </Section>
 
       <Section className="!pt-0">
-        <h2 className="font-display text-2xl">Verified {name} Agencies</h2>
+        <h2 className="font-display text-2xl text-[#F5F7FA]">Verified {name} Agencies</h2>
         {countries.length > 0 ? (
           <>
-            <p className="mt-3 max-w-2xl text-ink-soft">
+            <p className="mt-3 max-w-2xl text-[#A8B1C2]">
               Other agencies we&apos;ve independently verified, by country.
             </p>
             <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -154,27 +154,27 @@ export default async function IndustryDirectoryPage({ params }: Props) {
                 <Link
                   key={country.id}
                   href={`/directory/${slug}/${country.slug}`}
-                  className="border border-border bg-surface p-6 transition-colors hover:border-ink"
+                  className="group block rounded-md border border-[#202938] bg-[#111827] p-6 transition-all duration-200 hover:border-[#3B82F6] hover:-translate-y-1 hover:shadow-[0_4px_24px_rgba(59,130,246,0.12)]"
                 >
-                  <h3 className="font-display text-lg">{country.name}</h3>
-                  <p className="mt-1 text-sm text-muted">{count} {count === 1 ? "agency" : "agencies"}</p>
+                  <h3 className="font-display text-lg text-[#F5F7FA] group-hover:text-[#60A5FA] transition-colors">{country.name}</h3>
+                  <p className="mt-1 text-sm text-[#6B7280]">{count} {count === 1 ? "agency" : "agencies"}</p>
                 </Link>
               ))}
             </div>
           </>
         ) : (
-          <div className="mt-6 max-w-xl border border-border bg-paper-dim p-6 text-ink-soft">
+          <div className="mt-6 max-w-xl rounded-md border border-[#202938] bg-[#111827] p-6 text-[#A8B1C2]">
             No other verified {name.toLowerCase()} agencies are listed yet. We only add a listing once
             we&apos;ve verified it&apos;s real — see our{" "}
-            <Link href="/disclaimer" className="underline underline-offset-4 hover:text-accent">methodology</Link>.
+            <Link href="/disclaimer" className="underline underline-offset-4 text-[#3B82F6] hover:text-[#60A5FA] transition-colors">methodology</Link>.
           </div>
         )}
       </Section>
 
       <Section className="!pt-0">
-        <div className="border border-border bg-paper-dim p-8 text-center">
-          <h2 className="font-display text-2xl">Need {name.toLowerCase()} development or SEO help?</h2>
-          <p className="mx-auto mt-3 max-w-xl text-ink-soft">
+        <div className="rounded-md border border-[#202938] bg-[#111827] p-8 text-center">
+          <h2 className="font-display text-2xl text-[#F5F7FA]">Need {name.toLowerCase()} development or SEO help?</h2>
+          <p className="mx-auto mt-3 max-w-xl text-[#A8B1C2]">
             Tell us about your project and we&apos;ll follow up with next steps.
           </p>
           <div className="mt-6 flex justify-center gap-4">

@@ -16,7 +16,7 @@ export function CsvImportForm() {
           name="file"
           accept=".csv,text/csv"
           required
-          className="block w-full border border-border-strong bg-surface px-3.5 py-2.5 text-sm"
+          className="block w-full rounded-sm border border-[#202938] bg-[#0D111A] px-3.5 py-2.5 text-sm text-[#F5F7FA]"
         />
         <Button type="submit" disabled={isPending}>
           {isPending ? "Importing…" : "Import CSV"}
@@ -24,8 +24,8 @@ export function CsvImportForm() {
       </form>
 
       {state.status !== "idle" && (
-        <div className="mt-6 border border-border bg-paper-dim p-5">
-          <p className="text-sm text-ink-soft">{state.message}</p>
+        <div className="mt-6 rounded-md border border-[#202938] bg-[#111827] p-5">
+          <p className="text-sm text-[#A8B1C2]">{state.message}</p>
           {state.failed.length > 0 && (
             <ul className="mt-3 space-y-1 text-sm text-error">
               {state.failed.map((f) => (

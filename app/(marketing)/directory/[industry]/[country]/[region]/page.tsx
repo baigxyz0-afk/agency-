@@ -75,10 +75,10 @@ export default async function CityDirectoryPage({ params }: Props) {
           ]}
         />
         <Eyebrow>Directory</Eyebrow>
-        <h1 className="max-w-2xl text-4xl sm:text-5xl">
+        <h1 className="max-w-2xl text-4xl sm:text-5xl text-[#F5F7FA]">
           {industryName} Web Development &amp; SEO in {serviceCity.city}
         </h1>
-        {content && <p className="mt-5 max-w-2xl text-lg text-ink-soft">{content.heroSummary}</p>}
+        {content && <p className="mt-5 max-w-2xl text-lg text-[#A8B1C2] leading-relaxed">{content.heroSummary}</p>}
 
         <FeaturedListing
           industryName={industryName}
@@ -87,13 +87,13 @@ export default async function CityDirectoryPage({ params }: Props) {
           locationLabel={`${serviceCity.city}, ${serviceCity.country}`}
         />
 
-        <p className="mt-4 max-w-2xl text-xs leading-relaxed text-muted">
+        <p className="mt-4 max-w-2xl text-xs leading-relaxed text-[#6B7280]">
           This page isn&apos;t submitted for search indexing until it has enough real local
           content or verified third-party listings to justify ranking on its own.
         </p>
 
         <div className="mt-12">
-          <h2 className="font-display text-2xl">Other Verified {industryName} Agencies in {serviceCity.city}</h2>
+          <h2 className="font-display text-2xl text-[#F5F7FA]">Other Verified {industryName} Agencies in {serviceCity.city}</h2>
           {cityAgencies.length > 0 ? (
             <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {cityAgencies.map((agency) => (
@@ -101,16 +101,16 @@ export default async function CityDirectoryPage({ params }: Props) {
               ))}
             </div>
           ) : (
-            <p className="mt-4 max-w-xl border border-border bg-paper-dim p-6 text-ink-soft">
+            <p className="mt-4 max-w-xl rounded-md border border-[#202938] bg-[#111827] p-6 text-[#A8B1C2]">
               No other agencies have been independently verified in {serviceCity.city} yet. We
               only list a third-party agency once we&apos;ve confirmed it&apos;s real — see our{" "}
-              <Link href="/disclaimer" className="underline underline-offset-4 hover:text-accent">methodology</Link>.
+              <Link href="/disclaimer" className="underline underline-offset-4 text-[#3B82F6] hover:text-[#60A5FA] transition-colors">methodology</Link>.
             </p>
           )}
         </div>
 
-        <div className="mt-12 border border-border bg-paper-dim p-8 text-center">
-          <h2 className="font-display text-2xl">Need {industryName.toLowerCase()} help in {serviceCity.city}?</h2>
+        <div className="mt-12 rounded-md border border-[#202938] bg-[#111827] p-8 text-center">
+          <h2 className="font-display text-2xl text-[#F5F7FA]">Need {industryName.toLowerCase()} help in {serviceCity.city}?</h2>
           <div className="mt-6 flex justify-center gap-4">
             <Button href="/contact">Request a Project Consultation</Button>
             <Button href={`/directory/${industrySlug}/${countrySlug}`} variant="secondary">
@@ -142,12 +142,12 @@ export default async function CityDirectoryPage({ params }: Props) {
         ]}
       />
       <Eyebrow>Directory</Eyebrow>
-      <h1 className="max-w-2xl text-4xl sm:text-5xl">
+      <h1 className="max-w-2xl text-4xl sm:text-5xl text-[#F5F7FA]">
         {directoryIndustry.name} Agencies in {dbRegion.name}, {dbCountry.name}
       </h1>
 
       {cities.length === 0 ? (
-        <p className="mt-6 max-w-xl border border-border bg-paper-dim p-6 text-ink-soft">
+        <p className="mt-6 max-w-xl rounded-md border border-[#202938] bg-[#111827] p-6 text-[#A8B1C2]">
           No verified {directoryIndustry.name.toLowerCase()} agencies are listed yet here.
         </p>
       ) : (
@@ -156,10 +156,10 @@ export default async function CityDirectoryPage({ params }: Props) {
             <Link
               key={city.id}
               href={`/directory/${industrySlug}/${countrySlug}/${citySlug}/${city.slug}`}
-              className="border border-border bg-surface p-6 transition-colors hover:border-ink"
+              className="group block rounded-md border border-[#202938] bg-[#111827] p-6 transition-all duration-200 hover:border-[#3B82F6] hover:-translate-y-1 hover:shadow-[0_4px_24px_rgba(59,130,246,0.12)]"
             >
-              <h2 className="font-display text-lg">{city.name}</h2>
-              <p className="mt-1 text-sm text-muted">{count} {count === 1 ? "agency" : "agencies"}</p>
+              <h2 className="font-display text-lg text-[#F5F7FA] group-hover:text-[#60A5FA] transition-colors">{city.name}</h2>
+              <p className="mt-1 text-sm text-[#6B7280]">{count} {count === 1 ? "agency" : "agencies"}</p>
             </Link>
           ))}
         </div>

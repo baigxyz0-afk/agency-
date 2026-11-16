@@ -11,9 +11,7 @@ import { siteConfig } from "@/lib/site-config";
 const themeInitScript = `
   (function () {
     try {
-      var stored = localStorage.getItem("theme");
-      var theme = stored === "light" || stored === "dark" ? stored : "dark";
-      document.documentElement.setAttribute("data-theme", theme);
+      document.documentElement.setAttribute("data-theme", "dark");
     } catch (e) {}
   })();
 `;
@@ -73,10 +71,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${fraunces.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${fraunces.variable} h-full antialiased bg-[#080B12]`}
       suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col" suppressHydrationWarning>
+      <body className="min-h-full flex flex-col bg-[#080B12] text-[#F5F7FA]" suppressHydrationWarning>
         <Script id="theme-init" strategy="beforeInteractive">
           {themeInitScript}
         </Script>

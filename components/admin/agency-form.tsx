@@ -6,13 +6,13 @@ import { Button } from "@/components/ui/button";
 import type { Agency } from "@/lib/directory/types";
 
 const inputClasses =
-  "w-full border border-border-strong bg-surface px-3.5 py-2.5 text-sm text-ink placeholder:text-muted focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-1";
+  "w-full rounded-sm border border-[#202938] bg-[#0D111A] px-3.5 py-2.5 text-sm text-[#F5F7FA] placeholder:text-[#6B7280] transition-colors focus:border-[#3B82F6] focus:outline-none focus:ring-1 focus:ring-[#3B82F6]";
 
 function Field({ label, htmlFor, error, children, hint }: { label: string; htmlFor: string; error?: string; hint?: string; children: React.ReactNode }) {
   return (
     <div>
-      <label htmlFor={htmlFor} className="block text-sm font-medium text-ink-soft">{label}</label>
-      {hint && <p className="mt-0.5 text-xs text-muted">{hint}</p>}
+      <label htmlFor={htmlFor} className="block text-sm font-medium text-[#A8B1C2]">{label}</label>
+      {hint && <p className="mt-0.5 text-xs text-[#6B7280]">{hint}</p>}
       <div className="mt-1.5">{children}</div>
       {error && <p className="mt-1.5 text-sm text-error">{error}</p>}
     </div>

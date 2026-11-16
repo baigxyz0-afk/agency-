@@ -36,8 +36,8 @@ export default async function ResourceDetailPage({ params }: Props) {
         ]}
       />
       <Eyebrow>{resource.category}</Eyebrow>
-      <h1 className="max-w-2xl text-4xl sm:text-5xl">{resource.title}</h1>
-      <div className="prose mt-10 max-w-2xl text-ink-soft">
+      <h1 className="max-w-2xl text-4xl sm:text-5xl text-[#F5F7FA]">{resource.title}</h1>
+      <div className="prose mt-10 max-w-2xl text-[#A8B1C2]">
         {resource.body.map((p, i) => (
           <p key={i} className="mt-4 leading-relaxed">{p}</p>
         ))}

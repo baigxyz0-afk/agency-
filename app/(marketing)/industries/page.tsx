@@ -17,8 +17,8 @@ export default function IndustriesPage() {
       <Section className="!pb-10">
         <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Industries", href: "/industries" }]} />
         <Eyebrow>Industries</Eyebrow>
-        <h1 className="max-w-2xl text-4xl sm:text-5xl">Industry-specific development and SEO.</h1>
-        <p className="mt-5 max-w-2xl text-lg text-ink-soft">
+        <h1 className="max-w-2xl text-4xl sm:text-5xl text-[#F5F7FA]">Industry-specific development and SEO.</h1>
+        <p className="mt-5 max-w-2xl text-lg text-[#A8B1C2] leading-relaxed">
           Search behavior, trust signals, and conversion paths differ by industry. The
           pages below cover the industries we have documented playbooks for — more are
           added as we build them out with genuine, industry-specific detail.
@@ -26,15 +26,15 @@ export default function IndustriesPage() {
       </Section>
 
       <Section className="!pt-0">
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {industries.map((industry) => (
             <Link
               key={industry.slug}
               href={`/industries/${industry.slug}`}
-              className="border border-border bg-surface p-6 transition-colors hover:border-ink"
+              className="group block rounded-md border border-[#202938] bg-[#111827] p-6 transition-all duration-200 hover:border-[#3B82F6] hover:-translate-y-1 hover:shadow-[0_4px_24px_rgba(59,130,246,0.12)]"
             >
-              <h2 className="font-display text-lg">{industry.name}</h2>
-              <p className="mt-2 text-sm text-muted">{industry.heroSummary}</p>
+              <h2 className="font-display text-lg text-[#F5F7FA] group-hover:text-[#60A5FA] transition-colors">{industry.name}</h2>
+              <p className="mt-2 text-sm text-[#A8B1C2] line-clamp-3 leading-relaxed">{industry.heroSummary}</p>
             </Link>
           ))}
         </div>

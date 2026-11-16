@@ -17,8 +17,8 @@ export default function AboutPage() {
       <Section className="!pb-10">
         <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "About", href: "/about" }]} />
         <Eyebrow>About</Eyebrow>
-        <h1 className="max-w-2xl text-4xl sm:text-5xl">One team for development and SEO.</h1>
-        <p className="mt-5 max-w-2xl text-lg text-ink-soft">
+        <h1 className="max-w-2xl text-4xl sm:text-5xl text-[#F5F7FA]">One team for development and SEO.</h1>
+        <p className="mt-5 max-w-2xl text-lg text-[#A8B1C2] leading-relaxed">
           {siteConfig.name} exists because development and SEO are usually sold as
           separate services by separate vendors, and the seam between them is where
           most websites lose performance, rankings, or both.
@@ -27,8 +27,8 @@ export default function AboutPage() {
 
       <Section className="!pt-0 space-y-14">
         <div className="max-w-3xl">
-          <h2 className="font-display text-2xl">Why development and SEO, together</h2>
-          <p className="mt-4 text-ink-soft leading-relaxed">
+          <h2 className="font-display text-2xl text-[#F5F7FA]">Why development and SEO, together</h2>
+          <p className="mt-4 text-[#A8B1C2] leading-relaxed">
             A developer optimizing for interface polish can ship a site that Google
             can&apos;t crawl properly. An SEO consultant working from the outside can
             recommend fixes a development team never implements correctly, or at all.
@@ -40,8 +40,8 @@ export default function AboutPage() {
 
         <div className="grid gap-10 sm:grid-cols-2">
           <div>
-            <h2 className="font-display text-2xl">Development philosophy</h2>
-            <p className="mt-4 text-ink-soft leading-relaxed">
+            <h2 className="font-display text-2xl text-[#F5F7FA]">Development philosophy</h2>
+            <p className="mt-4 text-[#A8B1C2] leading-relaxed">
               We build on a small, deliberately chosen stack — Next.js, TypeScript,
               PostgreSQL — rather than the widest possible list of frameworks. Fewer
               moving parts means fewer places for a project to break, and a codebase
@@ -49,8 +49,8 @@ export default function AboutPage() {
             </p>
           </div>
           <div>
-            <h2 className="font-display text-2xl">SEO philosophy</h2>
-            <p className="mt-4 text-ink-soft leading-relaxed">
+            <h2 className="font-display text-2xl text-[#F5F7FA]">SEO philosophy</h2>
+            <p className="mt-4 text-[#A8B1C2] leading-relaxed">
               Technical SEO is infrastructure, not a checklist run after launch.
               Structured data, sitemap architecture, and Core Web Vitals are part of
               the build from the first commit. Content and keyword strategy follow
@@ -61,7 +61,7 @@ export default function AboutPage() {
         </div>
 
         <div>
-          <h2 className="font-display text-2xl">Values</h2>
+          <h2 className="font-display text-2xl text-[#F5F7FA]">Values</h2>
           <div className="mt-6 grid gap-6 sm:grid-cols-3">
             <ValueCard
               title="Evidence over claims"
@@ -79,11 +79,11 @@ export default function AboutPage() {
         </div>
 
         <div>
-          <h2 className="font-display text-2xl">Working methodology</h2>
-          <p className="mt-4 max-w-3xl text-ink-soft leading-relaxed">
+          <h2 className="font-display text-2xl text-[#F5F7FA]">Working methodology</h2>
+          <p className="mt-4 max-w-3xl text-[#A8B1C2] leading-relaxed">
             Every engagement moves through discovery, strategy, design, development,
             SEO and optimization, then launch and growth — detailed on the{" "}
-            <Link href="/process" className="underline underline-offset-4 decoration-border-strong hover:text-accent">
+            <Link href="/process" className="underline underline-offset-4 decoration-[#202938] text-[#3B82F6] hover:text-[#60A5FA] transition-colors">
               Process page
             </Link>
             . Communication is structured around defined milestones and review windows
@@ -91,8 +91,8 @@ export default function AboutPage() {
           </p>
         </div>
 
-        <div className="border border-border bg-paper-dim p-8 text-center">
-          <h2 className="font-display text-2xl">Want to talk through a project?</h2>
+        <div className="rounded-md border border-[#202938] bg-[#111827] p-8 text-center">
+          <h2 className="font-display text-2xl text-[#F5F7FA]">Want to talk through a project?</h2>
           <div className="mt-6 flex justify-center gap-4">
             <Button href="/contact">Start a Project</Button>
             <Button href="/process" variant="secondary">See Our Process</Button>
@@ -105,9 +105,9 @@ export default function AboutPage() {
 
 function ValueCard({ title, body }: { title: string; body: string }) {
   return (
-    <div className="border border-border bg-surface p-6">
-      <h3 className="font-display text-lg">{title}</h3>
-      <p className="mt-2 text-sm text-muted">{body}</p>
+    <div className="rounded-md border border-[#202938] bg-[#111827] p-6 transition-all duration-200 hover:border-[#3B82F6] hover:-translate-y-1 hover:shadow-[0_4px_24px_rgba(59,130,246,0.12)]">
+      <h3 className="font-display text-lg text-[#F5F7FA]">{title}</h3>
+      <p className="mt-2 text-sm text-[#A8B1C2] leading-relaxed">{body}</p>
     </div>
   );
 }

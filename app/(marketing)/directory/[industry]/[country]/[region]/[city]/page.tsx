@@ -73,12 +73,12 @@ export default async function CityDirectoryPage({ params }: Props) {
         ]}
       />
       <Eyebrow>Directory</Eyebrow>
-      <h1 className="max-w-2xl text-4xl sm:text-5xl">
+      <h1 className="max-w-2xl text-4xl sm:text-5xl text-[#F5F7FA]">
         {industry.name} Agencies in {city.name}, {country.name}
       </h1>
 
       {agencies.length === 0 ? (
-        <p className="mt-6 max-w-xl border border-border bg-paper-dim p-6 text-ink-soft">
+        <p className="mt-6 max-w-xl rounded-md border border-[#202938] bg-[#111827] p-6 text-[#A8B1C2]">
           No verified {industry.name.toLowerCase()} agencies are listed yet in {city.name}.
         </p>
       ) : (

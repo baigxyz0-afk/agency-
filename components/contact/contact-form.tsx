@@ -30,7 +30,7 @@ function Field({
 }) {
   return (
     <div>
-      <label htmlFor={htmlFor} className="block text-sm font-medium text-ink-soft">
+      <label htmlFor={htmlFor} className="block text-sm font-medium text-[#A8B1C2]">
         {label}
       </label>
       <div className="mt-1.5">{children}</div>
@@ -44,7 +44,7 @@ function Field({
 }
 
 const inputClasses =
-  "w-full border border-border-strong bg-surface px-3.5 py-2.5 text-sm text-ink placeholder:text-muted focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-1";
+  "w-full border border-[#202938] bg-[#111827] px-3.5 py-2.5 text-sm text-[#F5F7FA] placeholder:text-[#6B7280] rounded-sm transition-colors focus:border-[#3B82F6] focus:outline-none focus:ring-1 focus:ring-[#3B82F6]";
 
 export function ContactForm() {
   const [state, formAction, isPending] = useActionState(submitContactForm, initialContactState);
@@ -52,9 +52,9 @@ export function ContactForm() {
 
   if (state.status === "success") {
     return (
-      <div className="border border-border bg-paper-dim p-8 text-center">
-        <h3 className="font-display text-xl">Request received</h3>
-        <p className="mt-2 text-ink-soft">{state.message}</p>
+      <div className="border border-[#202938] bg-[#0D111A] p-8 text-center rounded-md">
+        <h3 className="font-display text-xl text-[#F5F7FA]">Request received</h3>
+        <p className="mt-2 text-[#A8B1C2]">{state.message}</p>
       </div>
     );
   }

@@ -17,8 +17,8 @@ export default function ContactPage() {
       <div className="grid gap-14 lg:grid-cols-[1fr_1.4fr]">
         <div>
           <Eyebrow>Contact</Eyebrow>
-          <h1 className="text-4xl sm:text-5xl">Request a Project Consultation</h1>
-          <p className="mt-5 text-lg text-ink-soft">
+          <h1 className="text-4xl sm:text-5xl text-[#F5F7FA]">Request a Project Consultation</h1>
+          <p className="mt-5 text-lg text-[#A8B1C2] leading-relaxed">
             Tell us about the project and we&apos;ll follow up with next steps — usually
             a short call to confirm scope before anything is proposed in writing.
           </p>
@@ -41,13 +41,13 @@ export default function ContactPage() {
 function ContactMethod({ label, value, href }: { label: string; value: string; href?: string }) {
   return (
     <div>
-      <p className="text-xs font-medium tracking-[0.14em] uppercase text-muted">{label}</p>
+      <p className="text-xs font-semibold tracking-[0.14em] uppercase text-[#3B82F6]">{label}</p>
       {href ? (
-        <a href={href} className="mt-1 block text-ink-soft hover:text-accent">
+        <a href={href} className="mt-1 block text-[#F5F7FA] hover:text-[#60A5FA] transition-colors">
           {value}
         </a>
       ) : (
-        <p className="mt-1 text-ink-soft">{value}</p>
+        <p className="mt-1 text-[#A8B1C2]">{value}</p>
       )}
     </div>
   );

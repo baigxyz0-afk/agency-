@@ -28,10 +28,10 @@ export function QuickInquiryWidget() {
         onClick={() => setOpen(true)}
         aria-expanded={open}
         aria-controls="quick-inquiry-panel"
-        className="fixed right-0 top-1/2 z-40 hidden -translate-y-1/2 items-center gap-2 border border-r-0 border-ink bg-ink px-2.5 py-4 text-paper shadow-sm transition-transform hover:-translate-x-0.5 sm:flex"
+        className="fixed right-0 top-1/2 z-40 hidden -translate-y-1/2 items-center gap-2 border border-r-0 border-[#202938] bg-[#F5F7FA] px-2.5 py-4 text-[#080B12] shadow-[0_4px_24px_rgba(0,0,0,0.5)] transition-all duration-200 hover:bg-[#60A5FA] hover:text-[#080B12] hover:-translate-x-1 sm:flex"
         style={{ writingMode: "vertical-rl" }}
       >
-        <span className="rotate-180 text-xs font-medium tracking-[0.14em] uppercase">Quick Inquiry</span>
+        <span className="rotate-180 text-xs font-semibold tracking-[0.14em] uppercase">Quick Inquiry</span>
       </button>
 
       {/* Mobile fallback: a bottom-anchored bar instead of a side tab, since
@@ -41,7 +41,7 @@ export function QuickInquiryWidget() {
         onClick={() => setOpen(true)}
         aria-expanded={open}
         aria-controls="quick-inquiry-panel"
-        className="fixed inset-x-0 bottom-0 z-40 border-t border-ink bg-ink px-4 py-3 text-center text-sm font-medium tracking-wide text-paper sm:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 border-t border-[#202938] bg-[#F5F7FA] px-4 py-3 text-center text-sm font-semibold tracking-wide text-[#080B12] transition-colors duration-200 hover:bg-[#60A5FA] sm:hidden"
       >
         Quick Inquiry
       </button>
@@ -52,33 +52,33 @@ export function QuickInquiryWidget() {
             type="button"
             aria-label="Close"
             onClick={() => setOpen(false)}
-            className="absolute inset-0 bg-ink/40"
+            className="absolute inset-0 bg-black/60 backdrop-blur-xs"
           />
           <div
             id="quick-inquiry-panel"
             role="dialog"
             aria-modal="true"
             aria-label="Quick inquiry"
-            className="absolute right-0 top-0 h-full w-full max-w-sm overflow-y-auto border-l border-border bg-surface p-6 shadow-xl"
+            className="absolute right-0 top-0 h-full w-full max-w-sm overflow-y-auto border-l border-[#202938] bg-[#111827] p-6 shadow-2xl text-[#F5F7FA]"
           >
             <div className="flex items-start justify-between">
               <div>
-                <p className="text-xs font-medium tracking-[0.14em] uppercase text-accent">Quick Inquiry</p>
-                <h2 className="mt-1 font-display text-xl">Send us a message</h2>
+                <p className="text-xs font-semibold tracking-[0.14em] uppercase text-[#3B82F6]">Quick Inquiry</p>
+                <h2 className="mt-1 font-display text-xl text-[#F5F7FA]">Send us a message</h2>
               </div>
               <button
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="Close"
-                className="text-2xl leading-none text-muted hover:text-ink"
+                className="text-2xl leading-none text-[#A8B1C2] hover:text-[#60A5FA] transition-colors"
               >
                 ×
               </button>
             </div>
 
-            <p className="mt-3 text-sm text-muted">
+            <p className="mt-3 text-sm text-[#A8B1C2]">
               For a full project brief, use the{" "}
-              <Link href="/contact" className="underline underline-offset-4 hover:text-accent">Contact page</Link>{" "}
+              <Link href="/contact" className="underline underline-offset-4 text-[#F5F7FA] hover:text-[#60A5FA] transition-colors">Contact page</Link>{" "}
               instead — this is for quick questions.
             </p>
 
