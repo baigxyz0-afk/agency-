@@ -5,10 +5,16 @@ import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { services } from "@/content/services";
 
 export const metadata: Metadata = {
-  title: "Services",
+  title: "Web Development & SEO Services",
   description:
-    "Full-stack web development, web applications, e-commerce, SaaS, and technical SEO services — scoped and delivered by one team.",
+    "Full-stack web development, custom web applications, e-commerce, SaaS, and technical SEO services — scoped, built, and ranked by one team.",
   alternates: { canonical: "/services" },
+  openGraph: {
+    title: "Web Development & SEO Services | Fieldstone Digital",
+    description:
+      "Full-stack web development, custom web applications, e-commerce, SaaS, and technical SEO services — scoped, built, and ranked by one team.",
+    url: "/services",
+  },
 };
 
 const devServices = services.filter((s) => s.category === "development");

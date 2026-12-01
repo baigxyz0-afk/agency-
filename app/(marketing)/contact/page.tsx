@@ -5,9 +5,14 @@ import { ContactForm } from "@/components/contact/contact-form";
 import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
-  title: "Contact",
-  description: "Request a project consultation for web development, web applications, e-commerce, or SEO.",
+  title: "Contact Us — Request a Project Consultation",
+  description: `Get in touch with ${siteConfig.name} to request a consultation for full-stack web development, custom web applications, e-commerce, or technical SEO.`,
   alternates: { canonical: "/contact" },
+  openGraph: {
+    title: `Contact Us — Request a Project Consultation | ${siteConfig.name}`,
+    description: `Get in touch with ${siteConfig.name} to request a consultation for full-stack web development, custom web applications, e-commerce, or technical SEO.`,
+    url: "/contact",
+  },
 };
 
 export default function ContactPage() {

@@ -18,10 +18,22 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const service = getServiceBySlug(slug);
   if (!service) return {};
+  const title = `${service.title} Services`;
+  const description = service.description[0] ?? service.summary;
   return {
-    title: service.title,
-    description: service.summary,
+    title,
+    description,
     alternates: { canonical: `/services/${service.slug}` },
+    openGraph: {
+      title: `${title} | ${siteConfig.name}`,
+      description,
+      url: `/services/${service.slug}`,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${title} | ${siteConfig.name}`,
+      description,
+    },
   };
 }
 

@@ -20,10 +20,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const industry = getIndustryBySlug(slug);
   if (!industry) return {};
+  const title = `${industry.name} Web Development & SEO Services`;
   return {
-    title: `${industry.name} Web Development & SEO Services`,
+    title,
     description: industry.heroSummary,
     alternates: { canonical: `/industries/${industry.slug}` },
+    openGraph: {
+      title: `${title} | ${siteConfig.name}`,
+      description: industry.heroSummary,
+      url: `/industries/${industry.slug}`,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${title} | ${siteConfig.name}`,
+      description: industry.heroSummary,
+    },
   };
 }
 

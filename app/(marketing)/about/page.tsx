@@ -6,9 +6,14 @@ import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
-  title: "About",
-  description: `${siteConfig.name}'s approach to full-stack development and SEO, our working methodology, and the industries we work in.`,
+  title: "About Us — Web Development & SEO Team",
+  description: `Learn how ${siteConfig.name} combines full-stack Next.js development and technical SEO under one team to build fast, high-ranking websites.`,
   alternates: { canonical: "/about" },
+  openGraph: {
+    title: `About Us — Web Development & SEO Team | ${siteConfig.name}`,
+    description: `Learn how ${siteConfig.name} combines full-stack Next.js development and technical SEO under one team to build fast, high-ranking websites.`,
+    url: "/about",
+  },
 };
 
 export default function AboutPage() {
