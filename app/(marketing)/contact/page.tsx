@@ -30,6 +30,9 @@ export default function ContactPage() {
 
           <div className="mt-10 space-y-4">
             <ContactMethod label="Email" value={siteConfig.email} href={`mailto:${siteConfig.email}`} />
+            {siteConfig.phone && (
+              <ContactMethod label="Phone" value={siteConfig.phone} href={`tel:${siteConfig.phone}`} />
+            )}
             {siteConfig.whatsapp && (
               <ContactMethod label="WhatsApp" value={siteConfig.whatsapp} href={`https://wa.me/${siteConfig.whatsapp}`} />
             )}

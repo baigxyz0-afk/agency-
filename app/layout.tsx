@@ -58,6 +58,7 @@ const organizationJsonLd = {
   url: siteConfig.url,
   description: siteConfig.description,
   email: siteConfig.email,
+  ...(siteConfig.phone ? { telephone: siteConfig.phone } : {}),
 };
 
 const websiteJsonLd = {

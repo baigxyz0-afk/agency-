@@ -8,8 +8,8 @@ export const siteConfig = {
   tagline: "Full-Stack Development & SEO for Businesses Ready to Grow",
   // TODO: replace with real contact details before launch.
   email: "hello@fieldstonedigital.com",
-  phone: null as string | null,
-  whatsapp: null as string | null,
+  phone: "+18312578139" as string | null,
+  whatsapp: "18312578139" as string | null,
   location: null as string | null,
   social: {
     linkedin: null as string | null,
